@@ -63,6 +63,11 @@ export function runJudge(
   });
 }
 
+/// runJudge with the raw stdout too, for what the answer printed around the JSON.
+export function runJudgeOutput(language, id, candidate) {
+  return runCompiled(language, judges[id], candidate, { withStdout: true });
+}
+
 export const noDevFull = existsSync("/dev/full") ? false : "needs /dev/full";
 
 /// The exit status of the C++ harness for judge `id` run with stdout on

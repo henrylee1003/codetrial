@@ -126,7 +126,11 @@ export async function runCompiled(
   language,
   spec,
   code,
-  { flags = [], transformHarness = (source) => source } = {},
+  {
+    flags = [],
+    transformHarness = (source) => source,
+    withStdout = false,
+  } = {},
 ) {
   for (const probe of compiledProbes(language)) {
     assert.equal(probe.skip, false, probe.skip);
@@ -169,7 +173,7 @@ export async function runCompiled(
     );
     const parsed = parseCompilerResults(stdout);
     assert.equal(parsed.setupError, undefined, parsed.setupError);
-    return parsed.results;
+    return withStdout ? { results: parsed.results, stdout } : parsed.results;
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
